@@ -16,7 +16,7 @@ You need:
 
 - Python 3.13 (we used 3.13.15).
 - At least 8 GB of memory. The statewide steps peak at 7.6 GB. The optional run on every row (`full`) needs 16 GB.
-- About 30 GB of free disk for the full rebuild, or about 1 GB for the quick path.
+- About 30 GB of free disk for the full rebuild, or about 1 GB for the quick path (the zip plus its contents).
 - macOS or Linux. We ran on macOS and on Linux (GitHub Codespaces); both gave identical results.
 
 ```
@@ -52,8 +52,14 @@ Every random seed is fixed, so a rerun on the same data gives the same numbers. 
 
 ### Quick path: start from the processed tables
 
-1. Download the shared data: **<ADD SHARED DATA LINK>** (about 780 MB, all from public sources).
-2. Unzip it into the project folder. You should then have `data/processed/` and `data/interim/fpa_fod_ca_matched.parquet`.
+1. Download [`catch-it-small-data.zip`](https://mitprod-my.sharepoint.com/:u:/g/personal/eforman_mit_edu/IQBY7c7tckEBT7Ui_OhqPxrkAX4yjUsYBK_g5eohZDbu5I4?e=RVU1t9) (315 MB; 411 MB unzipped; all from public sources). The link needs no sign-in. From a terminal in the project folder, run:
+
+   ```
+   curl -L -c /tmp/cookies -b /tmp/cookies -o catch-it-small-data.zip "https://mitprod-my.sharepoint.com/:u:/g/personal/eforman_mit_edu/IQBY7c7tckEBT7Ui_OhqPxrkAX4yjUsYBK_g5eohZDbu5I4?e=RVU1t9&download=1"
+   ```
+
+   Check the download: `shasum -a 256 catch-it-small-data.zip` must print `f826763f0847aca18554fcab33c302366b89d201274b56d2809c366f494093bc`.
+2. Unzip it in the project folder: `unzip catch-it-small-data.zip`. It holds the 18 input tables in `data/processed/` (steps 02 to 10) and `data/interim/fpa_fod_ca_matched.parquet` (step 05). It holds no forecasts, models or staging plans. Steps 09 and 11 rebuild those.
 3. Run the main result (about 1.5 hours):
 
    ```
