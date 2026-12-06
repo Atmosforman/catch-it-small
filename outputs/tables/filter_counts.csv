@@ -1,0 +1,6 @@
+step,rows_in,rows_out,rows_dropped
+"Read US files, keep the box around California",7150394,1080069,6070325
+Keep detections in a California grid cell,1080069,996493,83576
+Rule 2: drop low-confidence detections,996493,953193,43300
+Rule 3: drop FIRMS static-source and offshore types,953193,872052,81141
+Rule 4: drop squares hot in 4+ separate years,872052,854515,17537

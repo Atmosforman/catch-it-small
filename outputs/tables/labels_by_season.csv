@@ -1,0 +1,7 @@
+population,season_part,events,events_no_wildfire_record,no_record_share,burn_flagged,burn_flagged_with_no_record,burn_flagged_that_have_a_record,share_of_no_record_events_explained,explained_by_chance,events_after_flag,no_record_share_after_flag
+"study population (SRA-majority cells, not cropland)",Jun-Sep,1078,524,0.4860853432282004,36,33,3,0.06297709923664122,0.0057251908396946565,1042,0.4712092130518234
+"study population (SRA-majority cells, not cropland)",Oct-Nov,1014,908,0.8954635108481263,82,82,0,0.09030837004405286,0.0,932,0.8862660944206009
+"study population (SRA-majority cells, not cropland)",Dec-May,3172,3056,0.9634300126103404,65,62,3,0.020287958115183247,0.0006544502617801048,3107,0.9636305117476666
+all California (not cropland),Jun-Sep,5557,4018,0.7230520064783157,76,72,4,0.017919362867098058,0.001991040318566451,5481,0.7199416164933407
+all California (not cropland),Oct-Nov,4871,4576,0.9394374871689591,158,158,0,0.034527972027972025,0.0010926573426573427,4713,0.937407171652875
+all California (not cropland),Dec-May,10612,10293,0.9699396909159442,184,180,4,0.017487612940833577,0.0012629942679490917,10428,0.9697928653624857

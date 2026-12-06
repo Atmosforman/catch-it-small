@@ -1,0 +1,21 @@
+policy,baseline_K,K,extra_engines,kind,within_reach_baseline,within_reach,extra_fires_reached,extra_fires_low,extra_fires_high,extra_fires_per_season,extra_fires_per_engine,rough_cost_musd_per_year
+historical_map,8,10,2,handoff test value,49,50,1,0.0,3.0,0.5,0.5,5.015384615384615
+historical_map,8,12,4,grounded,49,50,1,0.0,3.0,0.5,0.25,10.03076923076923
+historical_map,8,20,12,upside,49,51,2,0.0,5.0,1.0,0.16666666666666666,30.092307692307692
+historical_map,8,40,32,upside,49,55,6,2.0,10.0,3.0,0.1875,80.24615384615385
+uniform,8,10,2,handoff test value,49,49,0,0.0,0.0,0.0,0.0,5.015384615384615
+uniform,8,12,4,grounded,49,49,0,0.0,0.0,0.0,0.0,10.03076923076923
+uniform,8,20,12,upside,49,50,1,0.0,3.0,0.5,0.08333333333333333,30.092307692307692
+uniform,8,40,32,upside,49,55,6,2.0,10.0,3.0,0.1875,80.24615384615385
+logistic,8,10,2,handoff test value,49,49,0,0.0,0.0,0.0,0.0,5.015384615384615
+logistic,8,12,4,grounded,49,50,1,0.0,3.0,0.5,0.25,10.03076923076923
+logistic,8,20,12,upside,49,53,4,1.0,7.0,2.0,0.3333333333333333,30.092307692307692
+logistic,8,40,32,upside,49,56,7,3.0,11.0,3.5,0.21875,80.24615384615385
+lightgbm,8,10,2,handoff test value,49,49,0,0.0,0.0,0.0,0.0,5.015384615384615
+lightgbm,8,12,4,grounded,49,50,1,0.0,3.0,0.5,0.25,10.03076923076923
+lightgbm,8,20,12,upside,49,50,1,0.0,3.0,0.5,0.08333333333333333,30.092307692307692
+lightgbm,8,40,32,upside,49,55,6,2.0,10.0,3.0,0.1875,80.24615384615385
+perfect,8,10,2,handoff test value,57,57,0,0.0,0.0,0.0,0.0,5.015384615384615
+perfect,8,12,4,grounded,57,57,0,0.0,0.0,0.0,0.0,10.03076923076923
+perfect,8,20,12,upside,57,57,0,0.0,0.0,0.0,0.0,30.092307692307692
+perfect,8,40,32,upside,57,57,0,0.0,0.0,0.0,0.0,80.24615384615385

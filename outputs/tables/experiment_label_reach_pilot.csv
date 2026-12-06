@@ -1,0 +1,5 @@
+fires,count,within_station_reach,share_within_station_reach,outside_station_reach,of_those_a_site_can_reach
+all recorded wildfires,741,656,0.8852901484480432,85,68
+human cause,382,335,0.8769633507853403,47,39
+natural cause (lightning),20,12,0.6,8,4
+10 acres or more,55,49,0.8909090909090909,6,6

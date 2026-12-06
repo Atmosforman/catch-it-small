@@ -1,0 +1,19 @@
+# Data is large and can be rebuilt from the download scripts.
+# Keep the download manifest (sizes and checksums of every raw file),
+# so others can check that their downloads match ours.
+data/*
+!data/raw/
+data/raw/*
+!data/raw/manifest.csv
+
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets (FIRMS map key, Earthdata login)
+.env
+
+# macOS
+.DS_Store

@@ -1,0 +1,10 @@
+policy,K,statewide_recorded_stage2,statewide_recorded_stage2_lightning,difference
+historical_map,21,2115,2115,0
+logistic,21,2126,2119,-7
+lightgbm,21,2136,2130,-6
+historical_map,42,2166,2166,0
+logistic,42,2195,2191,-4
+lightgbm,42,2212,2205,-7
+historical_map,84,2259,2259,0
+logistic,84,2265,2265,0
+lightgbm,84,2272,2276,4

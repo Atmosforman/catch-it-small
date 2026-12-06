@@ -1,0 +1,28 @@
+unit_code,unit_name,pilot_region,sra_majority_cells,main_label_events,in_training_years_2012_2023,in_test_years_2024_2025,with_2_or_more_detections,no_wildfire_record_share_2012_2020,recorded_wildfires_jun_sep_2012_2020,events_per_1000_cells_per_year
+LNU,Sonoma-Lake Napa Unit,False,491,148,120,28,85,0.5340909090909092,1377,21.5
+KRN,Kern County,False,431,119,84,35,72,0.4426229508196722,479,19.7
+TCU,Tuolumne-Calaveras Unit,True,256,103,79,24,68,0.41666666666666663,1026,28.7
+NEU,Nevada-Yuba-Placer Unit,True,251,97,87,10,42,0.3529411764705882,1478,27.6
+SHU,Shasta-Trinity Unit,False,394,88,75,13,46,0.4032258064516129,877,16.0
+MMU,Madera-Mariposa-Merced Unit,True,284,87,73,14,50,0.4035087719298246,685,21.9
+AEU,Amador-El Dorado Unit,True,242,83,72,11,40,0.4,1275,24.5
+BEU,San Benito-Monterey Unit,False,479,83,69,14,50,0.62,371,12.4
+SCU,Santa Clara Unit,False,315,82,77,5,42,0.6307692307692307,692,18.6
+RRU,Riverside Unit,False,121,80,64,16,45,0.4482758620689655,612,47.2
+FKU,Fresno-Kings Unit,False,220,75,63,12,39,0.4871794871794872,469,24.4
+BTU,Butte Unit,False,153,65,50,15,41,0.3111111111111111,619,30.3
+LAC,Los Angeles County,False,115,63,53,10,37,0.5,267,39.1
+LMU,Lassen-Modoc Unit,False,452,63,57,6,29,0.43181818181818177,618,10.0
+SDU,San Diego Unit,False,250,57,53,4,34,0.5,620,16.3
+SLU,San Luis Obispo Unit,False,364,55,46,9,39,0.5227272727272727,566,10.8
+TGU,Tehama-Glenn Unit,False,374,53,42,11,24,0.5483870967741935,356,10.1
+MEU,Mendocino Unit,False,470,49,43,6,26,0.2727272727272727,597,7.4
+SKU,Siskiyou Unit,False,357,39,35,4,26,0.4137931034482759,656,7.8
+HUU,Humboldt-Del Norte Unit,False,473,38,34,4,24,0.3076923076923077,793,5.7
+TUU,Tulare Unit,False,135,36,35,1,20,0.5833333333333333,210,19.0
+SBC,Santa Barbara County,False,187,26,22,4,16,0.6470588235294117,144,9.9
+CZU,San Mateo-Santa Cruz Unit,False,95,25,22,3,4,0.7222222222222222,354,18.8
+VNC,Ventura County,False,72,19,14,5,4,0.75,48,18.8
+BDU,San Bernardino Unit,False,176,19,16,3,10,0.5,301,7.7
+ORC,Orange County,False,21,8,7,1,5,1.0,7,27.2
+MRN,Marin County,False,43,4,3,1,2,0.5,21,6.6

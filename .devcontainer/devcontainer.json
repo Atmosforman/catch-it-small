@@ -1,0 +1,26 @@
+// Cloud setup for the stage 3 run on every row (GitHub Codespaces).
+//
+// What it does: builds a Linux machine with Python 3.13 and installs the
+// same package versions as the laptop (requirements.lock.txt).
+//
+// Why: the full statewide run of step 09 needs more memory than the 8 GB
+// laptop has (team lead approved the cloud run on 2026-11-26).
+//
+// The data is not in git. Upload data/processed files to the machine
+// after it starts (see docs/Project Status.md, "Cloud run").
+{
+  "name": "wildfire-staging",
+  // The official Python image, at the laptop's exact version. Microsoft's
+  // devcontainers/python image failed to build on 2026-11-26: its Yarn
+  // package source has a missing signing key, which stopped the SSH install.
+  "image": "python:3.13.15-bookworm",
+  // 4 cores and 16 GB of memory: the largest machine GitHub offers this
+  // repo (team lead approved it on 2026-11-26). The full run needs about
+  // 8 to 10 GB.
+  "hostRequirements": { "cpus": 4, "memory": "16gb" },
+  // SSH server, so the laptop can upload data and run steps with
+  // "gh codespace ssh" and "gh codespace cp".
+  "features": { "ghcr.io/devcontainers/features/sshd:1": { "version": "latest" } },
+  // Same environment as the README setup, so results match the laptop.
+  "postCreateCommand": "python3 -m venv .venv && .venv/bin/pip install --only-binary=:all: -r requirements.lock.txt"
+}

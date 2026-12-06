@@ -1,0 +1,17 @@
+highway,road_pieces,length_km,with_speed_limit,marked_private_or_no
+service,611642,78208.495,0.012,0.221
+residential,242462,74880.157,0.072,0.061
+track,70402,59801.057,0.002,0.16
+tertiary,39941,18266.414,0.326,0.005
+unclassified,14561,14841.118,0.105,0.067
+secondary,48643,11824.132,0.481,0.001
+primary,25608,6129.991,0.682,0.0
+motorway,8540,4509.685,0.949,0.0
+motorway_link,11035,2004.34,0.089,0.002
+trunk,4923,1955.46,0.872,0.0
+secondary_link,3026,180.13,0.065,0.006
+primary_link,2460,175.404,0.069,0.002
+trunk_link,1197,126.676,0.124,0.0
+tertiary_link,1203,61.431,0.057,0.017
+living_street,409,51.943,0.108,0.227
+road,24,8.318,0.0,0.083

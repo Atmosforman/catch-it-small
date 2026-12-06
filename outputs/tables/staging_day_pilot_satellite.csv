@@ -1,0 +1,8 @@
+policy,engines_staged,cells_within_reach,homes_weight_within_reach_share,fire_events,fire_events_within_reach,staged_sites
+stations_only,0,634,0.8343536060381939,7,5,
+uniform,8,703,0.8644821831560183,7,5,site_38 site_59 site_60 site_80 site_81 site_125 site_138 site_181
+historical_map,8,698,0.8637856289469192,7,5,site_16 site_38 site_59 site_80 site_81 site_181 site_265 site_279
+erc_only,8,701,0.8759883180671711,7,5,site_18 site_59 site_60 site_62 site_80 site_81 site_138 site_181
+logistic,8,703,0.8597623788663216,7,5,site_36 site_38 site_60 site_80 site_81 site_125 site_138 site_245
+lightgbm,8,699,0.8625639566858205,7,5,site_16 site_38 site_59 site_80 site_125 site_138 site_160 site_181
+perfect,1,639,0.8362581783011891,7,6,site_56

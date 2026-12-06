@@ -1,0 +1,5 @@
+K,unit_code,study_cells,fire_events,within_reach_stations_only,within_reach_uniform,within_reach_historical_map,within_reach_erc_only,within_reach_logistic,within_reach_lightgbm,within_reach_perfect,engines_per_day_uniform,engines_per_day_historical_map,engines_per_day_erc_only,engines_per_day_logistic,engines_per_day_lightgbm,engines_per_day_perfect,lightgbm_minus_map,lightgbm_minus_stations_only
+8,AEU,242,219,189,195,196,195,197,197,211,4.0,4.0,4.831967213114754,3.9098360655737703,4.049180327868853,0.0860655737704918,1,8
+8,MMU,284,133,127,127,128,127,127,128,133,0.0,1.0,0.0,0.11475409836065574,0.12704918032786885,0.036885245901639344,0,1
+8,NEU,251,217,178,178,179,178,187,186,209,0.0,1.0,0.0,2.790983606557377,2.5163934426229506,0.13114754098360656,7,8
+8,TCU,256,172,162,168,165,168,166,166,171,4.0,2.0,3.168032786885246,1.1844262295081966,1.3073770491803278,0.028688524590163935,1,4

@@ -1,0 +1,6 @@
+policy,baseline_K,K,extra_engines,kind,within_reach_baseline,within_reach,extra_fires_reached,extra_fires_low,extra_fires_high,extra_fires_per_season,extra_fires_per_engine,rough_cost_musd_per_year
+historical_map,42,84,42,upside,2166,2259,93,75.0,110.0,46.5,2.2142857142857144,105.32307692307693
+uniform,42,84,42,upside,2137,2180,43,32.0,54.0,21.5,1.0238095238095237,105.32307692307693
+logistic,42,84,42,upside,2191,2265,74,57.0,92.0,37.0,1.7619047619047619,105.32307692307693
+lightgbm,42,84,42,upside,2205,2276,71,56.0,86.0,35.5,1.6904761904761905,105.32307692307693
+perfect,42,84,42,upside,2452,2452,0,0.0,0.0,0.0,0.0,105.32307692307693

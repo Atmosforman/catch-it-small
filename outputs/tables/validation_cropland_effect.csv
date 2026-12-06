@@ -1,0 +1,4 @@
+events_used,events,unmatched_share,study_events,study_unmatched_share,fires_with_event_start
+all events (before the flag),26363,0.9160945264196032,2157,0.6930922577654149,0.03142724059511741
+label events (cropland-flagged removed),21040,0.897671102661597,2092,0.6845124282982792,0.030577855714168288
+the cropland-flagged events alone,5323,0.9889160247980462,65,0.9692307692307692,

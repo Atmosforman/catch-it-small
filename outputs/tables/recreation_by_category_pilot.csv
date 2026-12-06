@@ -1,0 +1,8 @@
+category,tag,outline,point,total,with_a_name
+boat_launch,leisure=slipway,182,248,430,0.13
+camp_site,tourism=camp_site,502,625,1127,0.787
+camp_site,tourism=caravan_site,102,29,131,0.855
+picnic_fire,amenity=bbq,7,621,628,0.025
+picnic_fire,leisure=firepit,22,293,315,0.029
+picnic_fire,tourism=picnic_site,786,1177,1963,0.209
+trailhead,highway=trailhead,0,352,352,0.872
