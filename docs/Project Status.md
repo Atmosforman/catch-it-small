@@ -1,6 +1,6 @@
 # Project Status: Catch It Small
 
-Status date: 2026-11-27 (final status: all three stages done; the cloud run on every row confirms the stage 3 result; answers for the deck and report below). Update this file when a decision or a phase changes.
+Status date: 2026-12-08 (final status: all three stages done; the cloud run on every row confirms the stage 3 result; on Dec 8, after the presentation, the team chose the spring LightGBM seasonal plan as its recommendation, from step 13; answers for the deck and report below). Update this file when a decision or a phase changes.
 
 Read `Wildfire Staging - Claude Code Handoff.md` for the full plan. Where this file and the handoff differ, this file is correct.
 
@@ -15,6 +15,7 @@ Read `Wildfire Staging - Claude Code Handoff.md` for the full plan. Where this f
 - **The forecast is mostly about place.** Weather gives 11% of the model's gain. Population and road length give 45%.
 - **The main finding (team accepted on 2026-11-23, if it holds after stage 2):** in summer, where engines wait matters more than which day they move.
 - **Stage 3 result (2026-11-26):** statewide, one shared fleet of 42 engines reaches 2,212 of 2,538 test-year fires with daily LightGBM plans, against 2,166 for a fixed seasonal plan (+46, interval +31 to +60) and 1,995 for stations alone. Lightning was tested and failed its pre-set rule. See "Stage 3 result" below.
+- **Recommendation changed (2026-12-08): one plan per summer, built in spring by the LightGBM model.** Step 13 replays seasonal plans. The plan the deck reported (2,215 fires) sums the same summer's forecasts, so it needs hindsight. A spring plan, run before June 1 with typical weather, reaches 2,219 fires with mean weather and 2,192 with each past summer's weather averaged. The daily plan reaches 2,212. See "Seasonal plans and the spring plan (Dec 8)" below.
 - **Cloud check (2026-11-27):** training on every row instead of the 10% sample gives the same result (2,213 against 2,212 fires at K = 42; ROC AUC 0.8449 against 0.8451). See "Cloud run" below.
 - **The analysis is complete.** "Final status and answers for the deck and report" below answers the final project questions 2 to 4.
 - **Gate decisions (2026-11-24):** the main run uses the stage 2 features and LightGBM. The two negative staging experiments stay out of the model. The report covers one unit. The what-if agent is dropped. The team will write its own wording of the main finding. See "Main finding: context for the team's wording" below.
@@ -35,6 +36,7 @@ Read `Wildfire Staging - Claude Code Handoff.md` for the full plan. Where this f
 | Gain over the fixed seasonal plan (historical map) | +46 (90% interval +31 to +60); every row +47 (+32 to +62) |
 | Stations alone | 1,995 |
 | Perfect foresight (ceiling) | 2,452 |
+| Recommended plan (Dec 8): one plan per summer, built in spring by LightGBM | 2,219 with mean weather (+7 against daily, −5 to +19); 2,192 with past summers' weather averaged (−20, −31 to −9) |
 
 The answers below use the main run unless they say otherwise. Every number comes from a table in `outputs/tables/` or from a section of this file.
 
@@ -219,6 +221,7 @@ Discussion points:
 | Nov 25 | Step 09 statewide goes ahead without the 1,215 missing neighbor tiles. If lightning passes the keep-or-drop rule, download them to fill the edge gap, then rerun. | Team lead's decision. The columns already separate lightning fires from other fires (29.7% against 1.7%). The download would delay stage 3 by a day before the Dec 4 slides. |
 | Nov 25 | Lightning feature design approved, with its keep-or-drop rule, before any result: four columns (step 08b), measured statewide as stage 2 with and without lightning. Keep lightning in the main run only if ROC AUC rises with a 95% interval above 0 and fires within reach at K = 42 do not fall. | Team lead's decision. See "Lightning features for stage 3" below. |
 | Nov 26 | Run stage 3 on every row in the cloud now (steps 09, 11 and 12, run name `statewide_recorded_stage2_full`), without first bringing the 10% result to the team. GitHub Codespaces, 4 cores and 16 GB. | Team lead's decision. The 10% result is strong, and the team is away for Thanksgiving. GitHub offers this repo no machine larger than 4 cores and 16 GB. See "Cloud run" below. |
+| Dec 8 | Recommend one plan per summer, built in spring by the LightGBM model with typical weather (step 13). Report the result as a range, 2,192 to 2,219 fires, from the two definitions of typical weather fixed before the run. The same-summer plan (2,215) is reported as a hindsight benchmark. Update the report and add step 13 to the repository. | Team decision. The deck's seasonal plan sums the same summer's forecasts, which use the previous day's weather, so it can only be built after the summer. The spring plan uses only what is known before June 1 and keeps LightGBM in the recommendation. |
 
 Decisions from the handoff that still stand: a separate set of candidate staging sites, and all baselines through the same optimizer. The handoff's plan weight (`1 + homes`) and fleet sizes (K = 5, 10, 20, 40) were replaced on Nov 23 (rows above).
 
@@ -235,7 +238,9 @@ Decisions from the handoff that still stand: a separate set of candidate staging
 | 6. Optimization | Pilot version done | Maximal covering model, solved exactly. |
 | 7. Backtest | Stage 2 done (Nov 23) | 244 test days (2019 to 2020), 7 policies, baseline K = 8 with K = 5 to 40, plan weight 1 + log(1 + homes). At K = 8 the stage 2 forecast reaches 677 of 741 fires, 9 more than a fixed plan (+3 to +15). |
 | Stage 3. Statewide | Done (Nov 27) | On the laptop, steps 07 to 12 statewide. Main run: stage 2 LightGBM on 10% of no-fire rows, one shared fleet of K = 42. Lightning tested and dropped by the pre-set rule. The cloud run on every row confirms it. See "Stage 3 result" and "Cloud run" below. |
-| 8. Slides, 9. Report | Ready to start | Answers to final project questions 2 to 4 are under "Final status and answers for the deck and report". |
+| 8. Slides | Done (Dec 4) | Presented Dec 7. The slides use the same-summer seasonal plan (2,215), which needs hindsight. |
+| Seasonal plans (step 13) | Done (Dec 8) | Spring LightGBM plan: 2,192 to 2,219 fires, against 2,212 for daily plans. See "Seasonal plans and the spring plan (Dec 8)". |
+| 9. Report | In review | Due Dec 9. Version 2 adds the spring plan as the recommendation. |
 
 ### Pipeline steps in the repository
 
@@ -258,6 +263,7 @@ Decisions from the handoff that still stand: a separate set of candidate staging
 | 11 | `src/11_stage_and_backtest.py` | The staging model, one decision day, and the replay of the test years for seven policies. Takes the same arguments as step 09. Statewide (Nov 26): one shared fleet, K = 21, 42 and 84, and a by-unit table. The pilot rerun reproduces every output exactly. About 20 minutes per statewide run, peak 1.9 GB. |
 | 12 | `src/12_compare_runs.py` | Paired comparison of two runs. Since Nov 25: region from the run names, 95% intervals, and a lightning-caused-fire subset. The pilot rerun reproduces every old row exactly. |
 | 12 | `src/12_compare_runs.py` | Compares two runs on the same test days, overall and on holiday days, with paired intervals. |
+| 13 | `src/13_seasonal_plans.py` | Main run only (Dec 8). Nine policies from stations only to perfect foresight, including the spring LightGBM plan. Reproduces step 11's daily, perfect, stations-only and map results, and checks that the saved model reproduces step 09's forecasts. |
 | Experiment | `src/experiments/exp01_recorded_label.py` | Not a pipeline step. Tested official wildfire records as the label before the Nov 18 decision. |
 | Experiment | `src/experiments/exp02_lightning_check.py` | Not a pipeline step. Tests whether public lightning tile counts line up with lightning-caused fires. |
 | Experiment | `src/experiments/exp03_escape_weighting.py` | Not a pipeline step. Tests plans that aim at fires likely to grow past 10 acres, on fixed plans over 2012 to 2020. Negative. |
@@ -779,6 +785,38 @@ Sources: `backtest_statewide_recorded_stage2.csv`, `backtest_vs_map_statewide_re
 - Logistic regression gains a little from every row, but it stays below LightGBM.
 - The 10% sample stands as the main stage 3 run. The full run is the robustness check for the report (`compare_statewide_recorded_stage2_full_vs_statewide_recorded_stage2.csv`, `compare_backtest_statewide_recorded_stage2_full_vs_statewide_recorded_stage2.csv`).
 
+### Seasonal plans and the spring plan (Dec 8)
+
+**Why.** The deck (Dec 4) reported one plan per summer at 2,215 fires. That plan sums the same summer's daily LightGBM forecasts. Each forecast uses the previous day's weather, so the plan can only be built after the summer ends. Step 13 tests seasonal plans that CAL FIRE could build before June 1.
+
+**The spring plan.** For plan year Y, run the step 09 model on Y's rows with every non-weather feature as it is (calendar, cell traits, recreation places, past fires from earlier seasons only). Replace the 20 weather columns with typical weather. Two definitions were fixed before the first run:
+- **Main:** for each cell and summer day, the mean of each weather column over every summer before Y.
+- **Check:** predict Y once with each earlier summer's real weather, then average the predictions.
+
+**Result: test summers 2019 and 2020, 42 engines, 2,538 fires** (`seasonal_plans_statewide_recorded_stage2.csv`). Intervals: 1,000 resamples of the 244 test days, paired by day, seed 15774. Each is the difference in the share of fires within reach, times 2,538.
+
+| Policy | Built before the summer? | Fires within reach | Against daily plans (90% interval) |
+|---|---|---|---|
+| Stations only | yes | 1,995 | −217 (−243 to −191) |
+| Historical map, 2012 to 2017 | yes | 2,166 | −46 (−60 to −31) |
+| Map rebuilt each year | yes | 2,204 | −8 (−23 to +8) |
+| LightGBM, last summer's forecasts | yes | 2,193 | −19 (−31 to −7) |
+| **LightGBM, spring, typical weather (main)** | yes | **2,219** | +7 (−5 to +19) |
+| LightGBM, spring, past summers' weather (check) | yes | 2,192 | −20 (−31 to −9) |
+| LightGBM, new plan every day | each morning | 2,212 | baseline |
+| LightGBM, same summer's forecasts | no (hindsight) | 2,215 | +3 (−8 to +15) |
+| Perfect foresight | no (hindsight) | 2,452 | +240 (+213 to +269) |
+
+What it shows:
+- **The spring plan is about as good as daily plans.** The main version ties them. The check version reaches 20 fewer, and its interval excludes zero. The team reports the range, 2,192 to 2,219.
+- **The two versions differ by a few close site choices in 2020.** In 2019 every version reaches 848 to 853 fires. In 2020 they fall into two groups, 1,342 to 1,345 fires or 1,367 to 1,371 (main 1,371, check 1,344). Each spring plan shares 38 to 42 of its 42 sites with the hindsight plan.
+- **Weather barely moves the plan.** Built from any single earlier summer's weather, the spring plan reaches 2,191 to 2,215 fires (`seasonal_plans_by_weather_year_statewide_recorded_stage2.csv`).
+- **Timing matters.** Last summer's forecasts reach 2,193 fires, 19 fewer than daily plans. The spring plan uses the current fire history and the plan year's calendar.
+- **Most of the gain over the 2012 to 2017 map comes from updating the fire history.** The map rebuilt each year comes within 8 fires of daily plans.
+- **The daily plans have a stable core, not a fixed plan.** Over the 244 test days they use 153 different sites. 14 sites hold an engine every day, and 32 on at least 90% of days. Together they form 221 different daily plans (`daily_plan_stability_statewide_recorded_stage2.csv`). The deck's "38 of 42 engines stayed in place every day" does not match these plans.
+
+**Checks.** Step 13 reproduces step 11's daily, perfect-foresight, stations-only and map results exactly, and the saved model reproduces step 09's forecasts (largest gap 3.6e-09).
+
 ### What option 1A shows
 
 The forecast now knows where fires start, and it beats a seasonal map. But the staging gain is small for two reasons:
@@ -921,6 +959,8 @@ Limits outside the labels:
 | 3 | Build the deck from "Final status and answers for the deck and report": statewide as the main result, the pilot (TCU) as the worked example, the negative results as findings. | Dec 4 |
 | 4 | Write the report (10 to 15 pages). | Dec 9 |
 | Optional | Look at why no plan sends Kern (KRN) an engine. | Before the report |
+
+Dec 8: the team chose the spring LightGBM plan (step 13) as its recommendation. Before the report goes in, one teammate edits the Word file and a second checks every number against `outputs/tables/`. If the team presents again on Dec 9, fix slide 9 ("38 of 42" does not match the daily plans: 14 sites hold an engine every day) and say "about 200 more fires".
 
 Done since the last update: statewide steps 07, 07b, 08 and 10 (Nov 24); the lightning download and its data check, the lightning feature design and step 08b (Nov 25); statewide steps 09, 11 and 12, and the lightning rule (Nov 25 to 26); the cloud run on every row (Nov 26 to 27). The neighbor-tile download (former step 2b) is not needed: lightning failed the rule.
 

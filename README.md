@@ -41,7 +41,7 @@ Every random seed is fixed, so a rerun on the same data gives the same numbers. 
 
 | Run name | What it is | Used for |
 |---|---|---|
-| `statewide_recorded_stage2` | **Main run.** Statewide, recorded-wildfire label, stage 2 features, LightGBM, one shared fleet of K = 42 engines | Headline numbers |
+| `statewide_recorded_stage2` | **Main run.** Statewide, recorded-wildfire label, stage 2 features, LightGBM, one shared fleet of K = 42 engines | Headline numbers; step 13 seasonal plans (the recommended spring plan) |
 | `statewide_recorded_stage2_full` | The main run trained on every row instead of a 10% sample of no-fire rows | Check that the sample does not change the result |
 | `statewide_recorded_stage2_lightning` | The main run plus lightning features | Lightning test |
 | `pilot_recorded_stage2` | Pilot region (four CAL FIRE units), stage 2 | Pilot results |
@@ -60,11 +60,12 @@ Every random seed is fixed, so a rerun on the same data gives the same numbers. 
 
    Check the download: `shasum -a 256 catch-it-small-data.zip` must print `f826763f0847aca18554fcab33c302366b89d201274b56d2809c366f494093bc`.
 2. Unzip it in the project folder: `unzip catch-it-small-data.zip`. It holds the 18 input tables in `data/processed/` (steps 02 to 10) and `data/interim/fpa_fod_ca_matched.parquet` (step 05). It holds no forecasts, models or staging plans. Steps 09 and 11 rebuild those.
-3. Run the main result (about 1.5 hours):
+3. Run the main result (about 1.5 hours). Step 13 compares one plan per summer with a new plan every day, including the spring plan the report recommends:
 
    ```
    .venv/bin/python -I src/09_train_model.py recorded stage2 statewide
    .venv/bin/python -I src/11_stage_and_backtest.py recorded stage2 statewide
+   .venv/bin/python -I src/13_seasonal_plans.py
    ```
 
 4. Optional. Run the other report runs. Each pair of step 09 and step 11 takes the same arguments.
@@ -163,6 +164,7 @@ Each script starts with a plain-language header: what it does, its inputs, its o
 | 10b | `src/10b_ground_fleet_size.py` | Grounds the fleet size K in CAL FIRE's 2026-27 budget (356 engines, 42 surge engines; `docs/CA_StateBudget26-27_CALFIREENGINES.pdf`). Splits them across units by share of state stations, SRA area, summer fires and population. Gives K = 8 to 12 for the pilot region (option A: engines moved in from other units). Takes about 1 minute. |
 | 11 | `src/11_stage_and_backtest.py` | Solves the staging model (place K engines to cover the most risk within 20 minutes), shows one decision day, and replays the test years for seven staging policies. Takes the same arguments as step 09. The recorded run also counts large fires within reach. Baseline K = 8 (grounded by step 10b); K = 12 grounded upper value; K = 20 and 40 upside, with a table of extra fires per added engine and a rough cost (`backtest_upside_<run>.csv`). Plans use the weight 1 + log(1 + homes within 10 km) (main since Nov 23). At the baseline K it also builds plans with no weight and with the handoff weight 1 + homes as sensitivities. Writes a by-unit table (`backtest_by_unit_<run>.csv`). Stage 3: a third argument `statewide` stages one shared fleet of K = 42 (all surge engines), with K = 21 and 84 as sensitivities; about 20 minutes per run. |
 | 12 | `src/12_compare_runs.py` | Compares two runs (for example `pilot_recorded` and `pilot_recorded_holidays`) on the same test days, overall and on holiday days, with paired confidence intervals. Puts the two backtests side by side. |
+| 13 | `src/13_seasonal_plans.py` | Main run only. Compares one plan per summer with a new plan every day. Replays nine policies on the test summers, including the spring LightGBM plan the report recommends: the step 09 model run before June 1 with typical weather in place of the summer's real weather. Writes `seasonal_plans_<run>.csv` (fires within reach, with 90% intervals against the daily plan), a table by weather year, the sites of each seasonal plan and how often the daily plans keep each site. Checks that it reproduces step 11's daily, perfect, stations-only and map results. Added Dec 8, after the presentation. |
 
 Experiments are in `src/experiments/`. They are not pipeline steps. Each one supports a team decision and names the document it belongs to.
 

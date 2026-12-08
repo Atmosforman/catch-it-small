@@ -1,0 +1,10 @@
+policy,description,uses_lightgbm,built_before_summer,K,fires_2019,fires_2020,fire_events,within_reach,share_within_reach,more_than_stations_only,difference_vs_daily,difference_vs_daily_low,difference_vs_daily_high,share_of_resamples_better_than_daily,difference_vs_rebuilt_map,difference_vs_rebuilt_map_low,difference_vs_rebuilt_map_high
+stations_only,No engines: fire stations only,no,yes,0,769,1226,2538,1995,0.7860520094562647,0,-217,-242.86572457083076,-191.400163277512,0.0,-209,-235.15308237539116,-182.92949940987475
+historical_map,"Past fire rate 2012-2017, one plan for both summers",no,yes,42,842,1324,2538,2166,0.8534278959810875,171,-46,-59.804063260030816,-31.107691459755177,0.0,-38,-49.6633713483965,-25.900542862108068
+map_rebuilt_each_year,"Past fire rate of every earlier summer, rebuilt each spring",no,yes,42,851,1353,2538,2204,0.8684003152088259,209,-8,-23.30954242458479,8.167830483004462,0.179,0,0.0,0.0
+lightgbm_last_summer,"LightGBM forecasts of the previous summer, summed",yes,yes,42,849,1344,2538,2193,0.8640661938534279,198,-19,-30.94137452902202,-7.457387578992611,0.0,-11,-25.861942396424137,3.882080990469081
+lightgbm_spring_typical_weather,LightGBM in spring with typical (mean) weather: MAIN,yes,yes,42,848,1371,2538,2219,0.8743104806934594,224,7,-4.913195959758366,18.735696631063938,0.835,15,3.0130589631974676,26.39935205089948
+lightgbm_spring_weather_years,"LightGBM in spring, averaged over earlier summers' weather: CHECK",yes,yes,42,848,1344,2538,2192,0.863672182821119,197,-20,-30.966822228628597,-8.954995080174362,0.0,-12,-27.42357664469432,3.7535902741708322
+lightgbm_daily,"LightGBM, a new plan every day (step 11)",yes,each morning,42,850,1362,2538,2212,0.8715524034672971,217,0,0.0,0.0,0.0,8,-8.167830483004463,23.309542424584787
+lightgbm_same_summer,"LightGBM forecasts of the same summer, summed",yes,no: hindsight,42,848,1367,2538,2215,0.8727344365642238,220,3,-7.732453300124533,14.519180205991146,0.652,11,0.0,21.70154184882549
+perfect,The day's real fires (ceiling),no,no: hindsight,42,957,1495,2538,2452,0.9661150512214342,457,240,213.46749147925837,268.86050582304887,1.0,248,217.38624553973918,280.89485727931674
